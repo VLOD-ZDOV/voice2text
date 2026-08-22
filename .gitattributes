@@ -1,0 +1,11 @@
+# Единые переводы строк в репозитории: LF в git, нативные — в рабочей копии.
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.ps1  text eol=crlf
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+*.bin  binary
+*.oga  binary
+*.wav  binary
