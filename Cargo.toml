@@ -1,0 +1,36 @@
+[package]
+name = "voice2text"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Telegram bot that transcribes voice messages and audio locally with Whisper"
+license = "AGPL-3.0-or-later"
+readme = "README.md"
+keywords = ["telegram", "bot", "whisper", "speech-to-text", "transcription"]
+categories = ["command-line-utilities", "multimedia::audio"]
+publish = false
+
+[features]
+# По умолчанию — CPU: собирается везде без CUDA/Vulkan/Metal SDK.
+# GPU включается флагом при сборке, например: cargo build --release --features cuda
+default = []
+cuda = ["whisper-rs/cuda"]
+vulkan = ["whisper-rs/vulkan"]
+metal = ["whisper-rs/metal"]
+hipblas = ["whisper-rs/hipblas"]
+openblas = ["whisper-rs/openblas"]
+openmp = ["whisper-rs/openmp"]
+
+[dependencies]
+teloxide = { version = "0.13", features = ["macros"] }
+whisper-rs = { version = "0.16", features = ["log_backend"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "process", "sync", "time"] }
+anyhow = "1"
+log = "0.4"
+pretty_env_logger = "0.5"
+dotenvy = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

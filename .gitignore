@@ -1,0 +1,29 @@
+# Секреты и локальные настройки
+.env
+.env.local
+.env.*.local
+
+# Сборка
+/target
+
+# Модели Whisper (сотни мегабайт — качаются скриптом)
+/models
+*.bin
+
+# Присланные аудио и выбор языка по чатам
+/recordings
+lang_prefs.txt
+lang_prefs.tmp
+tmp/
+
+# Локальные настройки инструментов
+.claude/settings.local.json
+.idea/
+.vscode/
+*.swp
+*~
+
+# Мусор ОС
+.DS_Store
+Thumbs.db
+desktop.ini
